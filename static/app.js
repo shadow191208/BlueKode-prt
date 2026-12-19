@@ -215,7 +215,9 @@
     // Copy profile share link
     document.querySelectorAll("[data-copy-url]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var url = window.location.origin + btn.getAttribute("data-copy-url");
+        var rawCopy = btn.getAttribute("data-copy-url") || "";
+        var url = rawCopy;
+        try { url = new URL(rawCopy, window.location.href).href; } catch (e) {}
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () {
             window.showToast("Đã sao chép link hồ sơ vào bộ nhớ tạm!");
@@ -250,7 +252,8 @@
           var cid = btn.getAttribute("data-candidate-id");
           var cname = btn.getAttribute("data-candidate-name") || "ứng viên";
           if (unlockName) unlockName.textContent = cname;
-          unlockForm.setAttribute("action", "/buyer/unlock/" + cid);
+          unlockForm.setAttribute("action", "#");
+          unlockForm.setAttribute("data-static-action", "/buyer/unlock/" + cid);
           unlockModal.classList.add("open");
         });
       });
@@ -266,7 +269,7 @@
         btn.addEventListener("click", function () {
           inviteCandId.value = btn.getAttribute("data-candidate-id") || "";
           if (inviteCandName) inviteCandName.textContent = btn.getAttribute("data-candidate-name") || "—";
-          if (inviteNextUrl) inviteNextUrl.value = btn.getAttribute("data-next-url") || "/buyer/interviews";
+          if (inviteNextUrl) inviteNextUrl.value = btn.getAttribute("data-next-url") || "";
           inviteModal.classList.add("open");
         });
       });

@@ -17,27 +17,27 @@
       root.classList.toggle("dark", theme === "dark");
     })();
   </script>
-  <link rel="icon" href="/static/img/favicon.ico" />
-  <link rel="preload" href="/static/fonts/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/static/fonts/fonts.css" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="../../../static/img/favicon.ico" />
+  <link rel="preload" href="../../../static/fonts/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../static/fonts/fonts.css" />
+  <link rel="stylesheet" href="../../../static/style.css" />
 </head>
 <body class="">
   
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="/" class="brand-link" aria-label="hustlyspace — Trang chủ">
-        <img src="/static/img/logo-icon.svg" alt="" class="brand-logo" width="32" height="32" />
+      <a href="../../../index.html" class="brand-link" aria-label="hustlyspace — Trang chủ">
+        <img src="../../../static/img/logo-icon.svg" alt="" class="brand-logo" width="32" height="32" />
         <span class="brand-wordmark">hustlyspace</span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="/" class="nav-link ">Trang chủ</a>
-        <a href="/contests" class="nav-link ">Cuộc thi</a>
+        <a href="../../../index.html" class="nav-link ">Trang chủ</a>
+        <a href="../../../contests/index.html" class="nav-link ">Cuộc thi</a>
         
           
-            <a href="/admin/contests" class="nav-link active">QL Cuộc thi</a>
-            <a href="/admin" class="nav-link ">Quản trị</a>
+            <a href="../index.html" class="nav-link active">QL Cuộc thi</a>
+            <a href="../../index.html" class="nav-link ">Quản trị</a>
           
         
       </nav>
@@ -50,17 +50,17 @@
 
         
           
-            <a href="/admin/contests" class="btn btn-nav-accent btn-sm">+ Đăng cuộc thi</a>
+            <a href="../index.html" class="btn btn-nav-accent btn-sm">+ Đăng cuộc thi</a>
           
           <a
-            href="/admin"
+            href="../../index.html"
             class="user-pill"
             title="Hustlyspace Admin · Admin · Hustlyspace"
           >
             <span class="user-avatar">H</span>
             <span class="user-name">Hustlyspace Admin</span>
           </a>
-          <form method="post" action="/logout" class="inline-form">
+          <form method="post" action="#" data-static-action="/logout" class="inline-form">
             <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
             <button type="submit" class="btn btn-outline btn-sm">Đăng xuất</button>
           </form>
@@ -75,7 +75,7 @@
 
     
 <div class="breadcrumb">
-  <a href="/admin/contests">← Quản lý cuộc thi Hustlyspace</a>
+  <a href="../index.html">← Quản lý cuộc thi Hustlyspace</a>
   <span>/</span>
   <span>Internal AI Security Cup 2026 (Nội bộ)</span>
 </div>
@@ -95,7 +95,7 @@
     <p>Cuộc thi đánh giá bảo mật mô hình nội bộ. Hustlyspace tạm tắt quyền ghim kết quả công khai theo quy định bảo mật.</p>
   </div>
   <div class="hero-actions">
-    <a href="/contests/4" class="btn btn-outline btn-sm">Xem trang công khai</a>
+    <a href="../../../contests/4/index.html" class="btn btn-outline btn-sm">Xem trang công khai</a>
   </div>
 </section>
 
@@ -105,7 +105,7 @@
   <!-- Manual Entry Form -->
   <div class="card">
     <h2>Nhập / Cập nhật kết quả thủ công</h2>
-    <form method="post" action="/admin/contests/4/entries">
+    <form method="post" action="#" data-static-action="/admin/contests/4/entries">
       <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
 
       <div class="form-group">
@@ -145,7 +145,7 @@
       Các cột chuẩn: <code>candidate_email,score,rank,award,skills</code> (ví dụ <code>skills</code>: <code>Python:90;SQL:80</code>).
       Email chưa có tài khoản sẽ được bỏ qua và báo lỗi chi tiết theo từng dòng.
     </p>
-    <form method="post" action="/admin/contests/4/import-csv" enctype="multipart/form-data">
+    <form method="post" action="#" data-static-action="/admin/contests/4/import-csv" enctype="multipart/form-data">
       <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
 
       <div class="form-group">
@@ -204,7 +204,7 @@
                 
               </td>
               <td>
-                <form method="post" action="/admin/contests/4/entries/19/verify" class="inline-form">
+                <form method="post" action="#" data-static-action="/admin/contests/4/entries/19/verify" class="inline-form">
                   <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
                   <button type="submit" class="btn btn-outline btn-sm">
                     Bỏ xác thực
@@ -234,7 +234,7 @@
                 
               </td>
               <td>
-                <form method="post" action="/admin/contests/4/entries/20/verify" class="inline-form">
+                <form method="post" action="#" data-static-action="/admin/contests/4/entries/20/verify" class="inline-form">
                   <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
                   <button type="submit" class="btn btn-outline btn-sm">
                     Bỏ xác thực
@@ -264,7 +264,7 @@
                 
               </td>
               <td>
-                <form method="post" action="/admin/contests/4/entries/21/verify" class="inline-form">
+                <form method="post" action="#" data-static-action="/admin/contests/4/entries/21/verify" class="inline-form">
                   <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
                   <button type="submit" class="btn btn-outline btn-sm">
                     Bỏ xác thực
@@ -294,7 +294,7 @@
                 
               </td>
               <td>
-                <form method="post" action="/admin/contests/4/entries/22/verify" class="inline-form">
+                <form method="post" action="#" data-static-action="/admin/contests/4/entries/22/verify" class="inline-form">
                   <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
                   <button type="submit" class="btn btn-outline btn-sm">
                     Xác thực Hustlyspace
@@ -322,7 +322,7 @@
                 
               </td>
               <td>
-                <form method="post" action="/admin/contests/4/entries/23/verify" class="inline-form">
+                <form method="post" action="#" data-static-action="/admin/contests/4/entries/23/verify" class="inline-form">
                   <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
                   <button type="submit" class="btn btn-outline btn-sm">
                     Xác thực Hustlyspace
@@ -342,7 +342,7 @@
   <section class="card">
     <h2>Thêm sản phẩm thi (Hỗ trợ bài nhóm)</h2>
     
-      <form method="post" action="/admin/contests/4/submissions">
+      <form method="post" action="#" data-static-action="/admin/contests/4/submissions">
         <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
 
         <div class="form-group">
@@ -407,7 +407,7 @@
 
   <section class="card">
     <h2>Cập nhật cấu hình cuộc thi</h2>
-    <form method="post" action="/admin/contests/4/edit">
+    <form method="post" action="#" data-static-action="/admin/contests/4/edit">
       <input type="hidden" name="csrf_token" value="AiGXhB90DzAJMw7kG6hrDUcm1IMWrOByhuBY407N_m8" />
 
       <div class="form-group">
@@ -462,7 +462,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-brand">
-        <img src="/static/img/logo-icon.svg" alt="" width="20" height="20" />
+        <img src="../../../static/img/logo-icon.svg" alt="" width="20" height="20" />
         hustlyspace
       </span>
       <span class="footer-meta">
@@ -472,7 +472,7 @@
     </div>
   </footer>
 
-  <script src="/static/app.js"></script>
-<script src="/static/prototype.js" defer></script>
+  <script src="../../../static/app.js"></script>
+<script src="../../../static/prototype.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,49 @@
 (function () {
+  // Determine site root dynamically from this script's URL so all links work on
+  // GitHub Pages subpaths (/BlueKode-prt/), custom domains (/), and local file://.
+  function detectSiteRoot() {
+    var scriptEl = document.currentScript;
+    if (!scriptEl) {
+      var scripts = document.getElementsByTagName('script');
+      for (var i = scripts.length - 1; i >= 0; i--) {
+        if (scripts[i].src && scripts[i].src.indexOf('prototype.js') !== -1) {
+          scriptEl = scripts[i];
+          break;
+        }
+      }
+    }
+    if (scriptEl && scriptEl.src) {
+      try {
+        return new URL('../', scriptEl.src).href;
+      } catch (e) {}
+    }
+    return './';
+  }
+
+  var SITE_ROOT = detectSiteRoot();
+
+  function routeUrl(route) {
+    var clean = (route || '/').replace(/^\/+/, '').replace(/\/+$/, '');
+    var rel = clean ? clean + '/index.html' : 'index.html';
+    try {
+      return new URL(rel, SITE_ROOT).href;
+    } catch (e) {
+      return rel;
+    }
+  }
+
+  function currentRoute() {
+    var href = window.location.href.split('#')[0].split('?')[0];
+    var rel = href;
+    if (SITE_ROOT && href.indexOf(SITE_ROOT) === 0) {
+      rel = href.slice(SITE_ROOT.length);
+    } else {
+      rel = window.location.pathname.replace(/^\/+/, '');
+    }
+    rel = rel.replace(/(?:^|\/)index\.html$/i, '').replace(/^\/+|\/+$/g, '');
+    return rel ? '/' + rel : '/';
+  }
+
   function showToast(msg) {
     var existing = document.getElementById('proto-toast');
     if (existing) existing.remove();
@@ -15,24 +60,119 @@
     setTimeout(function () { if (el.parentNode) el.remove(); }, 3400);
   }
 
-  // Intercept non-GET forms so static Vercel deploy doesn't show 405 errors
+  // Intercept non-GET forms so pure static HTML deployment works smoothly without 405 errors
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (!form || form.tagName !== 'FORM') return;
     var method = (form.getAttribute('method') || 'get').toLowerCase();
     if (method === 'get') return;
     e.preventDefault();
-    var action = form.getAttribute('action') || '';
+
+    var action = form.getAttribute('data-static-action') || form.getAttribute('action') || '';
+
     if (action.indexOf('/admin/login') !== -1) {
-      window.location.href = '/admin';
+      window.location.href = routeUrl('/admin');
       return;
     }
     if (action.indexOf('/login') !== -1) {
-      window.location.href = '/me/vault';
+      var emailInput = form.querySelector('input[name="email"]');
+      var emailVal = emailInput ? (emailInput.value || '').trim().toLowerCase() : '';
+      if (emailVal.indexOf('talent@') !== -1) {
+        window.location.href = routeUrl('/buyer/upgrade-required');
+      } else if (emailVal.indexOf('recruiter@') !== -1 || emailVal.indexOf('hr@') !== -1) {
+        window.location.href = routeUrl('/buyer/overview');
+      } else if (emailVal.indexOf('admin@') !== -1 || emailVal.indexOf('ops@') !== -1) {
+        window.location.href = routeUrl('/admin');
+      } else {
+        window.location.href = routeUrl('/me/vault');
+      }
       return;
     }
-    showToast('Bản Prototype tĩnh (HTML/CSS/JS) — thao tác ghi dữ liệu cần backend FastAPI.');
+    if (action.indexOf('/register') !== -1) {
+      var roleSel = form.querySelector('select[name="role"]');
+      var roleVal = roleSel ? roleSel.value : 'candidate';
+      window.location.href = routeUrl(roleVal === 'recruiter' ? '/buyer/overview' : '/me/vault');
+      return;
+    }
+    if (action.indexOf('/logout') !== -1) {
+      window.location.href = routeUrl('/');
+      return;
+    }
+    var unlockMatch = action.match(/\/buyer\/unlock\/(\d+)/);
+    if (unlockMatch) {
+      var cid = unlockMatch[1];
+      if (cid === '6' || cid === '7') {
+        window.location.href = routeUrl('/buyer/unlocked/' + cid);
+        return;
+      }
+    }
+
+    showToast('Bản web tĩnh (HTML/CSS/JS) — thao tác ghi dữ liệu chỉ là mô phỏng giao diện.');
   }, true);
+
+  // Client-side GET query filtering on /contests/index.html
+  function applyStaticContestFilters() {
+    if (currentRoute() !== '/contests') return;
+    var cards = document.querySelectorAll('.comp-list .comp-card');
+    if (!cards.length) return;
+
+    var params = new URLSearchParams(window.location.search || '');
+    var q = (params.get('q') || '').trim();
+    var status = (params.get('status') || '').trim().toLowerCase();
+    var field = (params.get('field') || '').trim();
+
+    var qInput = document.getElementById('q');
+    if (qInput && q) qInput.value = q;
+
+    if (!q && !status && !field) return;
+
+    var qLower = q.toLowerCase();
+    var visibleCount = 0;
+
+    cards.forEach(function (card) {
+      var cStatus = (card.dataset.status || '').toLowerCase();
+      var cField = (card.dataset.field || '').trim();
+      var haystack = [
+        card.dataset.title || '',
+        card.dataset.org || '',
+        card.dataset.field || '',
+        card.dataset.desc || ''
+      ].join(' ').toLowerCase();
+
+      var ok = true;
+      if (status && cStatus !== status) ok = false;
+      if (field && cField !== field) ok = false;
+      if (qLower && haystack.indexOf(qLower) === -1) ok = false;
+
+      card.style.display = ok ? '' : 'none';
+      if (ok) visibleCount++;
+    });
+
+    // Update result counter
+    var countEl = document.querySelector('.feed-meta-bar strong');
+    if (countEl) countEl.textContent = String(visibleCount);
+
+    // Sync active checkbox highlights in sidebar
+    var filterLinks = document.querySelectorAll('.filter-panel a.filter-option');
+    filterLinks.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var linkQuery = href.indexOf('?') !== -1 ? href.slice(href.indexOf('?') + 1) : '';
+      var lp = new URLSearchParams(linkQuery);
+      var lStatus = lp.get('status') || '';
+      var lField = lp.get('field') || '';
+      var isGroupStatus = a.closest('.filter-group') && a.closest('.filter-group').textContent.indexOf('Trạng thái') !== -1;
+
+      var isActive = false;
+      if (isGroupStatus) {
+        isActive = status ? (lStatus === status) : !lStatus;
+      } else {
+        isActive = field ? (lField === field) : !lField;
+      }
+      a.classList.toggle('active', isActive);
+      var cb = a.querySelector('.filter-checkbox');
+      if (cb) cb.classList.toggle('checked', isActive);
+    });
+  }
 
   // Floating Prototype Switcher
   function mountSwitcher() {
@@ -77,6 +217,7 @@
         ['Cổng Admin Login', '/admin/login']
       ]],
       ['Sinh viên (sv1)', [
+        ['Bảng điều khiển', '/dashboard'],
         ['Kho thành tích', '/me/vault'],
         ['Tổng hợp CV', '/me/cv'],
         ['Gợi ý việc làm', '/me/jobs'],
@@ -101,7 +242,7 @@
       ]]
     ];
 
-    var path = window.location.pathname.replace(/\/index\.html$/, '') || '/';
+    var path = currentRoute();
     groups.forEach(function (g) {
       var title = document.createElement('div');
       title.textContent = g[0];
@@ -109,7 +250,7 @@
       panel.appendChild(title);
       g[1].forEach(function (item) {
         var a = document.createElement('a');
-        a.href = item[1];
+        a.href = routeUrl(item[1]);
         a.textContent = item[0];
         var active = path === item[1];
         a.style.cssText = [
@@ -138,9 +279,14 @@
     document.body.appendChild(wrap);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountSwitcher);
-  } else {
+  function init() {
+    applyStaticContestFilters();
     mountSwitcher();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();

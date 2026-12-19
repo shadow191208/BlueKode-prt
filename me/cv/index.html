@@ -17,28 +17,28 @@
       root.classList.toggle("dark", theme === "dark");
     })();
   </script>
-  <link rel="icon" href="/static/img/favicon.ico" />
-  <link rel="preload" href="/static/fonts/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/static/fonts/fonts.css" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="../../static/img/favicon.ico" />
+  <link rel="preload" href="../../static/fonts/be-vietnam-pro-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../static/fonts/fonts.css" />
+  <link rel="stylesheet" href="../../static/style.css" />
 </head>
 <body class="">
   
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="/" class="brand-link" aria-label="hustlyspace — Trang chủ">
-        <img src="/static/img/logo-icon.svg" alt="" class="brand-logo" width="32" height="32" />
+      <a href="../../index.html" class="brand-link" aria-label="hustlyspace — Trang chủ">
+        <img src="../../static/img/logo-icon.svg" alt="" class="brand-logo" width="32" height="32" />
         <span class="brand-wordmark">hustlyspace</span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="/" class="nav-link ">Trang chủ</a>
-        <a href="/contests" class="nav-link ">Cuộc thi</a>
+        <a href="../../index.html" class="nav-link ">Trang chủ</a>
+        <a href="../../contests/index.html" class="nav-link ">Cuộc thi</a>
         
           
-            <a href="/me/vault" class="nav-link ">Kho thành tích</a>
-            <a href="/me/cv" class="nav-link active">CV của tôi <span class="nav-badge">Mới</span></a>
-            <a href="/me/jobs" class="nav-link ">Việc làm</a>
+            <a href="../vault/index.html" class="nav-link ">Kho thành tích</a>
+            <a href="index.html" class="nav-link active">CV của tôi <span class="nav-badge">Mới</span></a>
+            <a href="../jobs/index.html" class="nav-link ">Việc làm</a>
           
         
       </nav>
@@ -51,17 +51,17 @@
 
         
           
-            <a href="/u/6" class="btn btn-nav-ghost btn-sm">Hồ sơ</a>
+            <a href="../../u/6/index.html" class="btn btn-nav-ghost btn-sm">Hồ sơ</a>
           
           <a
-            href="/u/6"
+            href="../../u/6/index.html"
             class="user-pill"
             title="Nguyễn Minh Nhật · Sinh viên"
           >
             <span class="user-avatar">N</span>
             <span class="user-name">Nguyễn Minh Nhật</span>
           </a>
-          <form method="post" action="/logout" class="inline-form">
+          <form method="post" action="#" data-static-action="/logout" class="inline-form">
             <input type="hidden" name="csrf_token" value="qNv7rieNpXOhk9EYPUrsEE7ZhcDBLT8hcUUZ0c_ZVuE" />
             <button type="submit" class="btn btn-outline btn-sm">Đăng xuất</button>
           </form>
@@ -82,8 +82,8 @@
     <p>Điểm số, thứ hạng, Top % và mức kỹ năng được tính trực tiếp bằng SQL từ các mục bạn đã ghim. Bộ sinh CV mặc định chạy 100% offline.</p>
   </div>
   <div class="hero-actions">
-    <a href="/me/vault" class="btn btn-outline btn-sm">Chỉnh mục ghim &amp; Bio</a>
-    <form method="post" action="/me/cv/generate" class="inline-form">
+    <a href="../vault/index.html" class="btn btn-outline btn-sm">Chỉnh mục ghim &amp; Bio</a>
+    <form method="post" action="#" data-static-action="/me/cv/generate" class="inline-form">
       <input type="hidden" name="csrf_token" value="qNv7rieNpXOhk9EYPUrsEE7ZhcDBLT8hcUUZ0c_ZVuE" />
       <button type="submit" class="btn btn-ai btn-sm">
         Tạo lại CV phiên bản mới
@@ -197,7 +197,7 @@
           
             <div class="card card-nested nested-row-sm flex-between" style="gap: 8px;">
               <div>
-                <a href="/me/cv?version=1"><strong>Phiên bản v1</strong></a>
+                <a href="index.html?version=1"><strong>Phiên bản v1</strong></a>
                 <div class="muted small">template · 2026-12-17 07:37</div>
               </div>
               
@@ -267,19 +267,19 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-brand">
-        <img src="/static/img/logo-icon.svg" alt="" width="20" height="20" />
+        <img src="../../static/img/logo-icon.svg" alt="" width="20" height="20" />
         hustlyspace
       </span>
       <span class="footer-meta">
         © 2026 <strong>hustlyspace</strong> · Cuộc thi → Portfolio xác thực → Tuyển dụng B2B
         
-          · <a href="/admin/login" class="footer-staff-link">Cổng thành viên Hustlyspace (Admin)</a>
+          · <a href="../../admin/login/index.html" class="footer-staff-link">Cổng thành viên Hustlyspace (Admin)</a>
         
       </span>
     </div>
   </footer>
 
-  <script src="/static/app.js"></script>
-<script src="/static/prototype.js" defer></script>
+  <script src="../../static/app.js"></script>
+<script src="../../static/prototype.js" defer></script>
 </body>
 </html>
